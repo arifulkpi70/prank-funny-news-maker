@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>প্র্যাংক ফানি নিউজ মেকার</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800;900&family=Noto+Serif+Bengali:wght@700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{
+  --bg:#eef1f6; --card:#ffffff; --card2:#f8fafc; --text:#0f172a; --muted:#64748b; --line:#e2e8f0;
+  --red:#d90429; --red2:#b8001f; --navy:#0a254e; --navy2:#123a7a; --yellow:#ffd60a; --green:#009444;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0b1220; --card:#111c31; --card2:#0f1930; --text:#f1f5f9; --muted:#94a3b8; --line:#24344f; }
+}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif}
+button,input,textarea,select{font-family:inherit}
+button{min-height:44px}
+.wrap{max-width:1180px;margin:0 auto;padding:14px 14px 28px}
+.topbar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.livepill{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);padding:8px 12px;border-radius:999px;font-weight:700;font-size:14px}
+.dot{width:9px;height:9px;background:#ef4444;border-radius:50%;box-shadow:0 0 0 5px #ef444422;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.5}}
+.topbar p{margin:0;color:var(--muted);font-size:14px;text-align:right}
+.layout{display:grid;grid-template-columns:400px 1fr;gap:16px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.panel h2{margin:0 0 4px;font-size:18px} .panel h3{margin:18px 0 8px;font-size:15px}
+.sub{color:var(--muted);font-size:13.5px;line-height:1.5;margin:0 0 12px}
+label{font-size:13px;font-weight:700;display:block;margin:12px 0 6px}
+input[type=text],input[type=number],textarea{width:100%;padding:12px 13px;border:1.5px solid var(--line);border-radius:12px;background:var(--card2);color:var(--text);font-size:16px;outline:none}
+input:focus,textarea:focus{border-color:var(--red)}
+textarea{resize:vertical;line-height:1.6}
+.upload{border:2px dashed #cbd5e1;border-radius:14px;padding:14px;text-align:center;background:var(--card2);cursor:pointer}
+.upload strong{display:block;font-size:15px} .upload span{font-size:13px;color:var(--muted)}
+.upload input{display:none}
+.thumbrow{display:flex;gap:10px;align-items:center;margin-top:10px}
+.thumbrow img{width:52px;height:52px;object-fit:cover;border-radius:10px;border:2px solid #fff;box-shadow:0 2px 10px #0002}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stylegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stylebtn{border:2px solid var(--line);background:var(--card2);border-radius:14px;padding:10px 6px;cursor:pointer;text-align:center}
+.stylebtn b{display:block;font-size:14px;line-height:1.3} .stylebtn span{font-size:11.5px;color:var(--muted)}
+.stylebtn.active{border-color:var(--red);background:#fff1f2;color:#111}
+@media(prefers-color-scheme:dark){.stylebtn.active{background:#2a1220;color:#fff}}
+.cats{display:flex;flex-wrap:wrap;gap:7px}
+.cat{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card2);cursor:pointer;font-weight:600;font-size:13.5px;min-height:38px}
+.cat.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.ideas{display:flex;flex-direction:column;gap:8px;max-height:300px;overflow:auto;padding-right:2px}
+.idea{text-align:left;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card2);cursor:pointer;line-height:1.45;font-size:14.5px}
+.idea.active{border-color:var(--red);background:#fff1f2;color:#111827}
+@media(prefers-color-scheme:dark){.idea.active{color:#fff;background:#2a1220}}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.btn{border:none;border-radius:12px;padding:12px 10px;font-weight:800;cursor:pointer;font-size:15px}
+.btn-red{background:var(--red);color:#fff} .btn-navy{background:var(--navy);color:#fff} .btn-yellow{background:var(--yellow);color:#111} .btn-ghost{background:var(--card2);color:var(--text);border:1px solid var(--line)}
+.btn-full{width:100%;margin-top:9px}
+
+/* PREVIEW COMMON */
+.preview-wrap{position:sticky;top:12px}
+@media(max-width:900px){.preview-wrap{position:static}}
+.stage{background:#0b1220;border-radius:18px;padding:14px}
+.stage-head{display:flex;justify-content:space-between;color:#cbd5e1;font-size:13px;margin-bottom:10px}
+.watermark{position:absolute;right:10px;top:10px;background:#000a;color:#fff;font-size:10px;letter-spacing:.08em;padding:5px 8px;border-radius:999px;font-weight:800;z-index:5}
+.person-img{width:100%;height:100%;object-fit:cover;display:block;background:#ddd}
+
+/* 1 TV - JAMUNA STYLE */
+.tv{position:relative;aspect-ratio:16/9;background:linear-gradient(180deg,#0a2a5e 0%,#071a3d 58%,#041028 100%);border-radius:10px;overflow:hidden;color:#fff;font-family:"Hind Siliguri",sans-serif}
+.tv-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:10px 12px;z-index:3}
+.tv-logo{background:#fff;color:#0a254e;font-weight:900;padding:6px 10px;border-radius:6px;line-height:1}
+.tv-logo i{color:var(--red);font-style:normal}
+.tv-live{background:var(--red);color:#fff;font-weight:800;padding:6px 10px;border-radius:6px;letter-spacing:.06em}
+.tv-photo{position:absolute;right:0;top:0;width:42%;height:100%}
+.tv-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#071a3d 0%,transparent 28%)}
+.tv-photo .cap{position:absolute;bottom:74px;right:10px;left:10px;background:#0009;padding:6px 8px;border-radius:6px;font-size:12px;z-index:2;text-align:center}
+.tv-main{position:absolute;left:12px;top:64px;width:54%;z-index:2}
+.tv-main .kicker{background:var(--yellow);color:#111;display:inline-block;padding:4px 8px;font-weight:800;font-size:12px;border-radius:4px}
+.tv-main h1{font-size:clamp(18px,3.2vw,32px);line-height:1.15;margin:8px 0 6px;text-shadow:0 2px 10px #000}
+.tv-main p{margin:0;color:#dbeafe;font-size:clamp(11px,1.5vw,14px);line-height:1.5}
+.tv-bottom{position:absolute;left:0;right:0;bottom:26px;display:flex;z-index:4}
+.tv-breaking{background:var(--red);color:#fff;font-weight:900;padding:10px 12px;font-size:clamp(13px,2vw,19px);white-space:nowrap}
+.tv-headline{background:#fff;color:#111;padding:10px 12px;font-weight:800;font-size:clamp(12px,1.9vw,18px);flex:1;line-height:1.3}
+.ticker{position:absolute;left:0;right:0;bottom:0;height:26px;background:#020617;color:#fff;display:flex;align-items:center;overflow:hidden;font-size:12.5px}
+.ticker b{background:var(--yellow);color:#000;height:100%;display:flex;align-items:center;padding:0 10px;white-space:nowrap}
+.ticker-track{white-space:nowrap;animation:tick 18s linear infinite;padding-left:12px}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* 2 ONLINE PORTAL */
+.portal{position:relative;background:#fff;color:#111;border-radius:10px;overflow:hidden;font-family:"Hind Siliguri",sans-serif}
+.portal-browser{background:#e5e7eb;padding:8px 10px;display:flex;gap:6px;align-items:center}
+.portal-browser i{width:10px;height:10px;border-radius:50%;background:#f87171;display:block}.portal-browser i:nth-child(2){background:#facc15}.portal-browser i:nth-child(3){background:#4ade80}
+.portal-browser span{margin-left:6px;background:#fff;border-radius:999px;padding:4px 10px;font-size:11px;color:#475569;flex:1;white-space:nowrap;overflow:hidden}
+.portal-top{background:var(--red);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.portal-top b{font-size:clamp(20px,3vw,30px);line-height:1} .portal-top small{display:block;font-weight:400;font-size:11px;opacity:.9}
+.portal-nav{background:var(--navy);color:#fff;padding:8px 16px;font-size:12.5px;display:flex;gap:14px;overflow:hidden;white-space:nowrap}
+.portal-body{padding:16px}
+.portal-cat{color:var(--red);font-weight:800;font-size:13px}
+.portal-body h1{font-size:clamp(21px,3.4vw,34px);line-height:1.25;margin:6px 0 8px}
+.byline{display:flex;gap:8px;flex-wrap:wrap;color:#64748b;font-size:12.5px;border-bottom:1px solid #e5e7eb;padding-bottom:10px;margin-bottom:12px}
+.portal-photo{border-radius:8px;overflow:hidden;aspect-ratio:16/8;background:#e5e7eb}
+.caption{font-size:12px;color:#64748b;padding:7px 2px;border-bottom:1px solid #eee}
+.portal-text{font-size:15px;line-height:1.75;color:#1f2937;margin-top:10px}
+.portal-tags{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap}.portal-tags span{background:#f1f5f9;padding:6px 9px;border-radius:999px;font-size:12px}
+
+/* 3 NEWSPAPER */
+.paper{position:relative;background:#fdf8ec;color:#111;border-radius:6px;overflow:hidden;padding:18px 18px 14px;font-family:"Noto Serif Bengali",serif;box-shadow:inset 0 0 40px #d6c9a355}
+.paper:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 27px,#00000008 28px);pointer-events:none}
+.paper-mast{text-align:center;border-bottom:3px double #111;padding-bottom:8px;position:relative}
+.paper-mast h1{margin:0;font-size:clamp(30px,5vw,52px);line-height:1;font-weight:900}
+.paper-mast p{margin:4px 0 0;font-family:"Hind Siliguri";font-size:12px}
+.paper-meta{display:flex;justify-content:space-between;border-bottom:1px solid #111;padding:7px 0;font-family:"Hind Siliguri";font-size:12px;position:relative}
+.paper-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:12px;position:relative}
+@media(max-width:560px){.paper-grid{grid-template-columns:1fr}}
+.paper-grid h2{font-size:clamp(20px,3vw,30px);line-height:1.3;margin:0 0 8px}
+.paper-grid p{font-family:"Hind Siliguri";font-size:13.5px;line-height:1.7;margin:0 0 8px;text-align:justify}
+.paper-photo{border:1.5px solid #111;padding:4px;background:#fff}
+.paper-photo .frame{aspect-ratio:4/3;overflow:hidden}
+.paper-photo figcaption{font-family:"Hind Siliguri";font-size:11.5px;padding:6px 2px 2px}
+.paper-foot{border-top:2px solid #111;margin-top:10px;padding-top:7px;font-family:"Hind Siliguri";font-size:11.5px;display:flex;justify-content:space-between;position:relative}
+.tv .watermark{top:54px}
+.portal .watermark{top:118px}
+.hidden{display:none!important}
+.note{font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:10px;text-align:center}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(20px);background:#111;color:#fff;padding:11px 16px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="livepill"><span class="dot"></span> FUN NEWS 24 • LIVE প্র্যাংক স্টুডিও</div>
+    <p>বন্ধুর ছবি দাও, খবর বানাও,<br>হাসিতে ফাটাও! 😂</p>
+  </div>
+
+  <div class="layout">
+    <!-- CONTROLS -->
+    <section class="panel">
+      <h2>১. কার খবর বানাবে?</h2>
+      <p class="sub">শুধু ছবি, নাম, বয়স আর ঠিকানা দাও — বাকি নিউজের আইডিয়া, হেডলাইন আর বিস্তারিত খবর এখান থেকেই তৈরি হয়ে যাবে।</p>
+
+      <label class="upload" for="photoInput">
+        <strong>📸 ছবি আপলোড করো</strong>
+        <span>বন্ধুর ছবি সিলেক্ট করো — পোস্টারে বসে যাবে</span>
+        <input type="file" id="photoInput" accept="image/*">
+      </label>
+      <div class="thumbrow" id="thumbRow" style="display:none"><img id="thumbImg" alt="আপলোড করা ছবি"><span style="font-size:13px;color:var(--muted)">ছবি বসে গেছে ✓ অন্য ছবি দিতে আবার আপলোড করো</span></div>
+
+      <label for="nameInput">নাম *</label>
+      <input type="text" id="nameInput" placeholder="যেমন: সাকিব হাসান">
+      <div class="grid2">
+        <div><label for="ageInput">বয়স</label><input type="text" id="ageInput" inputmode="numeric" placeholder="যেমন: ২২"></div>
+        <div><label for="addressInput">ঠিকানা / এলাকা</label><input type="text" id="addressInput" placeholder="যেমন: কুষ্টিয়া সদর"></div>
+      </div>
+
+      <h3>২. কোন স্টাইলে খবর?</h3>
+      <div class="stylegrid">
+        <button class="stylebtn active" data-style="tv"><b>📺 টিভি ব্রেকিং</b><span>যমুনা স্টাইল</span></button>
+        <button class="stylebtn" data-style="portal"><b>🌐 অনলাইন নিউজ</b><span>আজকের খবর স্টাইল</span></button>
+        <button class="stylebtn" data-style="paper"><b>📰 কাগজের পত্রিকা</b><span>বাংলাদেশের পেপার</span></button>
+      </div>
+
+      <h3>৩. নিউজের আইডিয়া বেছে নাও</h3>
+      <div class="cats" id="cats"></div>
+      <div style="height:10px"></div>
+      <div class="ideas" id="ideas"></div>
+
+      <label for="customHeadline">নিজের হেডলাইন (চাইলে বদলে নাও)</label>
+      <textarea id="customHeadline" rows="2"></textarea>
+      <label for="detailInput">বিস্তারিত খবর</label>
+      <textarea id="detailInput" rows="4"></textarea>
+
+      <div class="btnrow">
+        <button class="btn btn-yellow" id="randomBtn">🎲 র‍্যান্ডম নিউজ</button>
+        <button class="btn btn-ghost" id="newIdeaBtn">💡 অন্য আইডিয়া</button>
+      </div>
+      <button class="btn btn-red btn-full" id="downloadBtn">⬇️ পোস্টার ডাউনলোড করো (PNG)</button>
+      <p class="note">ডাউনলোড করে ছবিটা Messenger / Facebook-এ পাঠিয়ে বন্ধুকে প্র্যাংক করো। পোস্টারে “শুধু মজার জন্য” লেখা থাকবে, যাতে কেউ আসল খবর ভেবে বিভ্রান্ত না হয়।</p>
+    </section>
+
+    <!-- PREVIEW -->
+    <section class="preview-wrap">
+      <div class="stage">
+        <div class="stage-head"><span>👁️ লাইভ প্রিভিউ</span><span id="dateLabel"></span></div>
+
+        <!-- TV -->
+        <div id="view-tv" class="tv capture">
+          <div class="watermark">PRANK • শুধু মজার জন্য</div>
+          <div class="tv-top"><div class="tv-logo">FUN<i>NEWS</i> 24</div><div class="tv-live">● LIVE</div></div>
+          <div class="tv-photo"><img class="person-img" alt="খবরের ব্যক্তির ছবি"><div class="cap"><span data-bind="name">বন্ধুর নাম</span> • <span data-bind="address">এলাকা</span></div></div>
+          <div class="tv-main"><span class="kicker">ব্রেকিং নিউজ</span><h1 class="headline-text">হেডলাইন এখানে আসবে</h1><p><span data-bind="name">বন্ধুর নাম</span>, বয়স <span data-bind="age">—</span> • <span data-bind="address">এলাকা</span> থেকে আমাদের বিশেষ প্রতিনিধির পাঠানো তথ্য।</p></div>
+          <div class="tv-bottom"><div class="tv-breaking">ব্রেকিং</div><div class="tv-headline headline-text">হেডলাইন</div></div>
+          <div class="ticker"><b>সর্বশেষ</b><div style="overflow:hidden;flex:1"><div class="ticker-track" id="tickerTrack"></div></div></div>
+        </div>
+
+        <!-- PORTAL -->
+        <div id="view-portal" class="portal capture hidden">
+          <div class="watermark">PRANK • শুধু মজার জন্য</div>
+          <div class="portal-browser"><i></i><i></i><i></i><span>www.ajker-mojar-khobor.com/news</span></div>
+          <div class="portal-top"><div><b>আজকের মজার খবর</b><small>বাংলাদেশের সবচেয়ে হাসির অনলাইন পত্রিকা</small></div><div style="font-size:22px">🇧🇩</div></div>
+          <div class="portal-nav"><span>জাতীয়</span><span>খেলা</span><span>বিনোদন</span><span>মজার খবর</span><span>ভাইরাল</span></div>
+          <div class="portal-body">
+            <div class="portal-cat">মজার খবর • ভাইরাল</div>
+            <h1 class="headline-text">হেডলাইন এখানে আসবে</h1>
+            <div class="byline"><span>✍️ নিজস্ব প্রতিবেদক, <span data-bind="address">এলাকা</span></span><span>🕐 <span class="date-short"></span></span><span>👤 <span data-bind="name">নাম</span> (<span data-bind="age">—</span>)</span></div>
+            <div class="portal-photo"><img class="person-img" alt="খবরের ব্যক্তির ছবি"></div>
+            <div class="caption">ছবিতে <span data-bind="name">নাম</span> • ছবি: সংগৃহীত</div>
+            <p class="portal-text detail-text">বিস্তারিত এখানে আসবে</p>
+            <div class="portal-tags"><span>#প্র্যাংক</span><span>#ফানি_নিউজ</span><span>#ভাইরাল</span><span data-bind="tagAddress">#এলাকা</span></div>
+          </div>
+        </div>
+
+        <!-- PAPER -->
+        <div id="view-paper" class="paper capture hidden">
+          <div class="watermark">PRANK • শুধু মজার জন্য</div>
+          <div class="paper-mast"><h1>দৈনিক মজার খবর</h1><p>সত্যের সন্ধানে... হাসির গ্যারান্টি সহ! &nbsp;|&nbsp; প্রতিষ্ঠাতা সম্পাদক: তুমি নিজেই</p></div>
+          <div class="paper-meta"><span class="date-short">তারিখ</span><span>ঢাকা, বাংলাদেশ</span><span>মূল্য: হাসি ফ্রি</span></div>
+          <div class="paper-grid">
+            <div><h2 class="headline-text">হেডলাইন এখানে আসবে</h2><p><strong><span data-bind="address">এলাকা</span> প্রতিনিধি ॥</strong> <span class="detail-text">বিস্তারিত</span></p><p>এলাকাবাসী জানান, <span data-bind="name">নাম</span>-এর এই কাণ্ডে পুরো এলাকায় হাসির রোল পড়ে গেছে। শেষ খবর পাওয়া পর্যন্ত সবাই হাসতে হাসতে ক্লান্ত।</p></div>
+            <figure class="paper-photo" style="margin:0"><div class="frame"><img class="person-img" alt="খবরের ব্যক্তির ছবি"></div><figcaption><span data-bind="name">নাম</span>, বয়স <span data-bind="age">—</span>, <span data-bind="address">এলাকা</span></figcaption></figure>
+          </div>
+          <div class="paper-foot"><span>পৃষ্ঠা ১ • মজা বিভাগ</span><span>পরের পৃষ্ঠায় আরও হাসি →</span></div>
+        </div>
+
+      </div>
+      <p class="note">স্টাইল বদলাতে বামদিকের ৩টা বাটন ব্যবহার করো — টিভি, অনলাইন আর পত্রিকা, তিনটাতেই একই খবর সাজিয়ে দেখাবে।</p>
+    </section>
+  </div>
+</div>
+<div class="toast" id="toast">তৈরি হচ্ছে…</div>
+
+<script>
+var bnDigits=['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+function toBn(s){return String(s).replace(/[0-9]/g,function(d){return bnDigits[+d]})}
+var today=new Date();
+var dateBn=today.toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+document.getElementById('dateLabel').textContent=toBn(dateBn);
+document.querySelectorAll('.date-short').forEach(function(e){e.textContent=toBn(today.toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'}))});
+
+var TEMPLATES=[
+{cat:'ঘুম',h:'{name} টানা ১৪ ঘণ্টা ঘুমিয়ে এলাকায় চাঞ্চল্য!',d:'{address} এলাকার {name} ({age}) গতকাল রাতে ঘুমাতে গিয়ে আজ দুপুর পর্যন্ত ওঠেননি। বাড়ির লোকজন প্রথমে চিন্তায় পড়লেও পরে জানা যায়, তিনি স্বপ্নে পরীক্ষা দিচ্ছিলেন, তাই উঠতে দেরি! এলাকাবাসী তাকে “ঘুমের রাজা” উপাধি দিয়েছে।'},
+{cat:'ঘুম',h:'অ্যালার্মকে হার মানালেন {name}! ৯টা অ্যালার্মেও ঘুম ভাঙল না',d:'পরপর ৯টা অ্যালার্ম বাজলেও ঘুম ভাঙেনি {address}-এর {name}-এর। শেষমেশ মা এসে কানে ডাক দেওয়ার পর তিনি ওঠেন। বিজ্ঞানীরা এই ঘুম নিয়ে গবেষণার আগ্রহ দেখিয়েছেন বলে জানা গেছে।'},
+{cat:'খাবার',h:'এক বসায় ১২টা সিঙ্গারা খেয়ে রেকর্ড গড়লেন {name}!',d:'{address}-এর একটি দোকানে বসে একটানা ১২টা সিঙ্গারা খেয়ে সবাইকে তাক লাগিয়ে দিয়েছেন {name} ({age})। দোকানদার বলেন, “এমন খাওয়া আমি জীবনে দেখিনি!” বন্ধুরা তাকে এখন “সিঙ্গারা সম্রাট” বলে ডাকে।'},
+{cat:'খাবার',h:'বিরিয়ানি দেখলেই ছুটে যান {name} — এলাকায় হইচই!',d:'কোথাও বিয়ে বা দাওয়াতের খবর পেলেই সবার আগে হাজির হন {name}। {address} এলাকার লোকজন মজা করে বলেন, বিরিয়ানির গন্ধ তিনি ১ কিলোমিটার দূর থেকে পেয়ে যান!'},
+{cat:'খাবার',h:'মায়ের হাতের রান্না খেয়ে আবেগে কেঁদে ফেললেন {name}',d:'অনেকদিন পর বাড়ি ফিরে মায়ের হাতের রান্না খেয়ে আবেগ ধরে রাখতে পারেননি {address}-এর {name}। প্রত্যক্ষদর্শীরা জানান, তিনি বলেছেন — পৃথিবীর সেরা হোটেলও এই স্বাদের কাছে হার মানবে।'},
+{cat:'মোবাইল',h:'ফোনের স্ক্রিনের দিকে তাকিয়ে ৬ ঘণ্টা! {name}-কে নিয়ে তোলপাড়',d:'সকাল থেকে টানা ৬ ঘণ্টা ফোন স্ক্রল করেছেন {name} ({age})। {address} এলাকায় এই ঘটনায় চাঞ্চল্য — বন্ধুরা বলছেন, রিলস দেখতে দেখতে তিনি দুপুরের খাবারের কথাও ভুলে গিয়েছিলেন!'},
+{cat:'মোবাইল',h:'ব্যাটারি ১% হলেও গেম ছাড়েন না {name} — সাহস দেখে হতবাক সবাই',d:'ফোনের ব্যাটারি ১ শতাংশে নেমে এলেও গেম খেলা থামাননি {name}। {address}-এর বন্ধুরা তার এই “সাহসিকতায়” মুগ্ধ হয়ে তাকে চার্জার উপহার দেওয়ার সিদ্ধান্ত নিয়েছে।'},
+{cat:'মোবাইল',h:'Wi-Fi বন্ধ হলেই অস্থির {name}! ইন্টারনেট ছাড়া ১০ মিনিটও টেকেন না',d:'মাত্র ১০ মিনিট Wi-Fi বন্ধ থাকায় অস্থির হয়ে পড়েন {address}-এর {name}। প্রতিবেশীরা জানান, তিনি বারবার রাউটারের দিকে তাকাচ্ছিলেন, যেন Wi-Fi তার দিকে তাকালেই চালু হয়ে যাবে!'},
+{cat:'প্রেম',h:'ক্রাশের রিপ্লাই পেয়ে সারাদিন হাসিমুখে {name}!',d:'অনেক অপেক্ষার পর ক্রাশের একটি মাত্র রিপ্লাই পেয়ে {name}-এর মুখে হাসি আর ধরছে না। {address} এলাকার বন্ধুরা জানান, তিনি আজ সবাইকে মিষ্টি খাওয়ানোর ঘোষণা দিয়েছেন।'},
+{cat:'প্রেম',h:'“Seen” করেও রিপ্লাই না পেয়ে ভেঙে পড়লেন {name}',d:'মেসেজ Seen হওয়ার পর ২ ঘণ্টা রিপ্লাই না পেয়ে মন খারাপ {name} ({age})-এর। বন্ধুরা তাকে সান্ত্বনা দিয়ে বলেছেন, “ধৈর্য ধর, রিপ্লাই আসবেই!” ঘটনাটি {address} এলাকায় আলোচনার জন্ম দিয়েছে।'},
+{cat:'পড়াশোনা',h:'পরীক্ষার আগের রাতে পুরো বই শেষ করার ঘোষণা {name}-এর!',d:'আগামীকাল পরীক্ষা, আর আজ রাতেই পুরো বই শেষ করার দুঃসাহসিক ঘোষণা দিয়েছেন {address}-এর {name}। সহপাঠীরা বলছেন, এই আত্মবিশ্বাস দেখে তারাই টেনশনে পড়ে গেছেন!'},
+{cat:'পড়াশোনা',h:'“কাল থেকে পড়ব” — টানা ৩০ দিন একই কথা {name}-এর',d:'প্রতিদিন “কাল থেকে সিরিয়াসলি পড়ব” বললেও সেই কাল আর আসে না {name}-এর জীবনে। {address} এলাকায় বন্ধুরা এখন তার এই বিখ্যাত ডায়ালগ নিয়ে মিম বানাচ্ছে।'},
+{cat:'টাকা',h:'মানিব্যাগে ২০ টাকা নিয়ে পুরো বাজারে ঘুরলেন {name}!',d:'পকেটে মাত্র ২০ টাকা নিয়ে আত্মবিশ্বাসের সঙ্গে পুরো বাজার ঘুরে এসেছেন {name} ({age})। {address}-এর দোকানদাররা তার এই “বড়লোকি ভাব” দেখে হাসি থামাতে পারেননি।'},
+{cat:'টাকা',h:'বন্ধুদের কাছে ধার চেয়ে “টাকা ধার সমিতি”র সভাপতি হলেন {name}',d:'একের পর এক বন্ধুর কাছে ধার চাওয়ায় {name}-কে মজা করে “টাকা ধার সমিতির সভাপতি” ঘোষণা করেছেন তার বন্ধুরা। তবে {name} জানিয়েছেন, সব ধার একদিন শোধ হবেই — “ইনশাআল্লাহ, কোনো একদিন!”'},
+{cat:'অলসতা',h:'রিমোট আনতে উঠতে অলসতায় টিভি না দেখেই ঘুমিয়ে পড়লেন {name}',d:'রিমোটটা একটু দূরে থাকায় উঠে আনতে ইচ্ছা করেনি {name}-এর। শেষ পর্যন্ত টিভি না দেখেই ঘুমিয়ে পড়েন তিনি। {address} এলাকায় এই অলসতার ঘটনা এখন সবার মুখে মুখে!'},
+{cat:'অলসতা',h:'“৫ মিনিট শুয়ে থাকি” বলে ৩ ঘণ্টা কাটিয়ে দিলেন {name}!',d:'মাত্র ৫ মিনিট বিশ্রামের কথা বলে শুয়ে ৩ ঘণ্টা পার করে দিয়েছেন {address}-এর {name} ({age})। পরিবারের সদস্যরা বলছেন, তার ৫ মিনিট মানেই কমপক্ষে ৩ ঘণ্টা!'},
+{cat:'সিঙ্গেল',h:'ভ্যালেন্টাইন্স ডে-তে ঘুমিয়ে কাটানোর পরিকল্পনা {name}-এর',d:'সবার যখন জোড়ায় জোড়ায় ঘোরার প্ল্যান, তখন {name} ঘোষণা দিয়েছেন — তিনি ওইদিন কম্বল মুড়ি দিয়ে ঘুমাবেন। {address} এলাকার সিঙ্গেল বন্ধুরা তার এই সিদ্ধান্তকে “কিংবদন্তি” আখ্যা দিয়েছে।'},
+{cat:'খেলা',h:'গলির ক্রিকেটে ছক্কা মেরে নিজেই অবাক {name}!',d:'গলির ম্যাচে বিশাল ছক্কা হাঁকিয়ে নিজেই বিশ্বাস করতে পারছিলেন না {address}-এর {name}। বলটি পাশের বাড়ির ছাদে পড়ায় ম্যাচ কিছুক্ষণ বন্ধ ছিল। দর্শকরা তাকে “গলির গেইল” বলে ডাকছে।'},
+{cat:'সোশ্যাল',h:'নতুন প্রোফাইল পিকচারে ১০০ লাইকের টার্গেট {name}-এর!',d:'নতুন ছবি আপলোড দিয়েই বন্ধুদের মেসেজ করে লাইক চাইছেন {name}। {address} এলাকায় খবরটি ছড়িয়ে পড়তেই সবাই হেসে লাইক দিয়ে দিয়েছেন বলে জানা গেছে।'}
+];
+var CATS=['সব','ঘুম','খাবার','মোবাইল','প্রেম','পড়াশোনা','টাকা','অলসতা','সিঙ্গেল','খেলা','সোশ্যাল'];
+var state={cat:'সব',idx:0,photo:''};
+var $=function(id){return document.getElementById(id)};
+function vals(){var rawAge=$('ageInput').value.trim();return{name:$('nameInput').value.trim()||'আপনার বন্ধু',age:rawAge?toBn(rawAge):'—',hasAge:!!rawAge,addr:$('addressInput').value.trim()||'বাংলাদেশ'}}
+function fill(t,v){if(!v.hasAge){t=t.replace(' ({age})','').replace('{age}','')}return t.replaceAll('{name}',v.name).replaceAll('{age}',v.age).replaceAll('{address}',v.addr)}
+function filtered(){return TEMPLATES.map(function(t,i){return{t:t,i:i}}).filter(function(x){return state.cat==='সব'||x.t.cat===state.cat})}
+function renderCats(){$('cats').innerHTML=CATS.map(function(c){return '<button class="cat'+(c===state.cat?' active':'')+'" data-cat="'+c+'">'+c+'</button>'}).join('');document.querySelectorAll('.cat').forEach(function(b){b.onclick=function(){state.cat=b.dataset.cat;renderCats();renderIdeas()}})}
+function renderIdeas(){var v=vals();$('ideas').innerHTML=filtered().map(function(x){return '<button class="idea'+(x.i===state.idx?' active':'')+'" data-i="'+x.i+'">📰 '+fill(x.t.h,v)+'</button>'}).join('');document.querySelectorAll('.idea').forEach(function(b){b.onclick=function(){selectTemplate(+b.dataset.i)}})}
+function selectTemplate(i){state.idx=i;var v=vals();$('customHeadline').value=fill(TEMPLATES[i].h,v);$('detailInput').value=fill(TEMPLATES[i].d,v);renderIdeas();updatePreview()}
+function updatePreview(){var v=vals();document.querySelectorAll('[data-bind="name"]').forEach(function(e){e.textContent=v.name});document.querySelectorAll('[data-bind="age"]').forEach(function(e){e.textContent=v.age==='—'?'অজানা':v.age+' বছর'});document.querySelectorAll('[data-bind="address"]').forEach(function(e){e.textContent=v.addr});document.querySelectorAll('[data-bind="tagAddress"]').forEach(function(e){e.textContent='#'+v.addr.replace(/\s+/g,'_')});var h=$('customHeadline').value||fill(TEMPLATES[state.idx].h,v);document.querySelectorAll('.headline-text').forEach(function(e){e.textContent=h});var d=$('detailInput').value||fill(TEMPLATES[state.idx].d,v);document.querySelectorAll('.detail-text').forEach(function(e){e.textContent=d});var tick=' +++ '+h+' +++ '+v.name+'-কে নিয়ে এলাকায় হইচই +++ এটি একটি মজার প্র্যাংক নিউজ, আসল খবর নয় +++ ';$('tickerTrack').textContent=tick+tick;renderIdeasLight()}
+function renderIdeasLight(){/* keep selection highlight without rebuilding while typing headline */}
+['nameInput','ageInput','addressInput'].forEach(function(id){$(id).addEventListener('input',function(){var v=vals();if(document.activeElement!==$('customHeadline')){$('customHeadline').value=fill(TEMPLATES[state.idx].h,v)}if(document.activeElement!==$('detailInput')){$('detailInput').value=fill(TEMPLATES[state.idx].d,v)}updatePreview();renderIdeas()})});
+$('customHeadline').addEventListener('input',updatePreview);
+$('detailInput').addEventListener('input',updatePreview);
+$('photoInput').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){state.photo=r.result;document.querySelectorAll('.person-img').forEach(function(img){img.src=state.photo});$('thumbImg').src=state.photo;$('thumbRow').style.display='flex'};r.readAsDataURL(f)});
+document.querySelectorAll('.stylebtn').forEach(function(b){b.onclick=function(){document.querySelectorAll('.stylebtn').forEach(function(x){x.classList.remove('active')});b.classList.add('active');['tv','portal','paper'].forEach(function(s){$('view-'+s).classList.toggle('hidden',s!==b.dataset.style)})}});
+$('randomBtn').onclick=function(){var list=filtered();var pick=list[Math.floor(Math.random()*list.length)];selectTemplate(pick.i);toast('🎲 নতুন র‍্যান্ডম নিউজ তৈরি!')};
+$('newIdeaBtn').onclick=function(){var list=filtered().filter(function(x){return x.i!==state.idx});if(!list.length)return;selectTemplate(list[Math.floor(Math.random()*list.length)].i)};
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2200)}
+$('downloadBtn').onclick=function(){var active=document.querySelector('.capture:not(.hidden)');toast('⏳ পোস্টার তৈরি হচ্ছে…');html2canvas(active,{scale:2,useCORS:true,backgroundColor:'#ffffff'}).then(function(canvas){var a=document.createElement('a');a.download='funny-prank-news.png';a.href=canvas.toDataURL('image/png');a.click();toast('✅ ডাউনলোড হয়ে গেছে! এবার পাঠিয়ে প্র্যাংক করো 😂')}).catch(function(){toast('দুঃখিত, আবার চেষ্টা করো')})};
+/* default placeholder photo: friendly silhouette */
+var placeholder='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><rect width="600" height="600" fill="#dbeafe"/><circle cx="300" cy="230" r="110" fill="#93c5fd"/><path d="M80 600c20-140 110-210 220-210s200 70 220 210z" fill="#93c5fd"/><text x="300" y="555" font-size="28" text-anchor="middle" fill="#1e3a5f" font-family="sans-serif">ছবি আপলোড করো</text></svg>');
+document.querySelectorAll('.person-img').forEach(function(img){img.src=placeholder});
+renderCats();selectTemplate(2);
+</script>
+</body>
+</html>
