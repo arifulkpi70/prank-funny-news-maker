@@ -154,6 +154,7 @@ textarea{resize:vertical;line-height:1.6}
         <div><label for="ageInput">বয়স</label><input type="text" id="ageInput" inputmode="numeric" placeholder="যেমন: ২২"></div>
         <div><label for="addressInput">ঠিকানা / এলাকা</label><input type="text" id="addressInput" placeholder="যেমন: কুষ্টিয়া সদর"></div>
       </div>
+      <p class="note" style="text-align:left;margin-top:8px">⌨️ সব ঘরে শুধু বাংলা টাইপ হবে — ইংরেজি অক্ষর লিখলেই মুছে যাবে, আর ইংরেজি সংখ্যা (0-9) লিখলে অটো বাংলা সংখ্যায় (০-৯) বদলে যাবে।</p>
 
       <h3>২. কোন স্টাইলে খবর?</h3>
       <div class="stylegrid">
@@ -271,6 +272,15 @@ function renderIdeas(){var v=vals();$('ideas').innerHTML=filtered().map(function
 function selectTemplate(i){state.idx=i;var v=vals();$('customHeadline').value=fill(TEMPLATES[i].h,v);$('detailInput').value=fill(TEMPLATES[i].d,v);renderIdeas();updatePreview()}
 function updatePreview(){var v=vals();document.querySelectorAll('[data-bind="name"]').forEach(function(e){e.textContent=v.name});document.querySelectorAll('[data-bind="age"]').forEach(function(e){e.textContent=v.age==='—'?'অজানা':v.age+' বছর'});document.querySelectorAll('[data-bind="address"]').forEach(function(e){e.textContent=v.addr});document.querySelectorAll('[data-bind="tagAddress"]').forEach(function(e){e.textContent='#'+v.addr.replace(/\s+/g,'_')});var h=$('customHeadline').value||fill(TEMPLATES[state.idx].h,v);document.querySelectorAll('.headline-text').forEach(function(e){e.textContent=h});var d=$('detailInput').value||fill(TEMPLATES[state.idx].d,v);document.querySelectorAll('.detail-text').forEach(function(e){e.textContent=d});var tick=' +++ '+h+' +++ '+v.name+'-কে নিয়ে এলাকায় হইচই +++ এটি একটি মজার প্র্যাংক নিউজ, আসল খবর নয় +++ ';$('tickerTrack').textContent=tick+tick;renderIdeasLight()}
 function renderIdeasLight(){/* keep selection highlight without rebuilding while typing headline */}
+/* শুধু বাংলা টাইপ: ইংরেজি অক্ষর মুছে যাবে, ইংরেজি সংখ্যা বাংলায় বদলে যাবে */
+function bnOnly(s){s=String(s).replace(/[0-9]/g,function(d){return bnDigits[+d]});return s.replace(/[^\u0980-\u09FE\u200C\u200D\s।,!?;:'"‘’“”()\[\]\-–—\/%.+=]/g,'')}
+function bnDigitsOnly(s){return toBn(String(s)).replace(/[^০-৯]/g,'')}
+function sanitizeField(el,digits){var nv=digits?bnDigitsOnly(el.value):bnOnly(el.value);if(nv!==el.value){el.value=nv}}
+$('nameInput').addEventListener('input',function(){sanitizeField(this,false)});
+$('addressInput').addEventListener('input',function(){sanitizeField(this,false)});
+$('ageInput').addEventListener('input',function(){sanitizeField(this,true)});
+$('customHeadline').addEventListener('input',function(){sanitizeField(this,false)});
+$('detailInput').addEventListener('input',function(){sanitizeField(this,false)});
 ['nameInput','ageInput','addressInput'].forEach(function(id){$(id).addEventListener('input',function(){var v=vals();if(document.activeElement!==$('customHeadline')){$('customHeadline').value=fill(TEMPLATES[state.idx].h,v)}if(document.activeElement!==$('detailInput')){$('detailInput').value=fill(TEMPLATES[state.idx].d,v)}updatePreview();renderIdeas()})});
 $('customHeadline').addEventListener('input',updatePreview);
 $('detailInput').addEventListener('input',updatePreview);
